@@ -82,6 +82,7 @@ Run every check from the repository's root, with a ViciDesign checkout of bc5a0e
   EXPECT: SHOTS OK
   EVIDENCE: automatic-evidence=v1; definition-sha256=105d04b4e21b3d2abea0843b2e87cc3cce5279b8ba96289edbfa8cabcfae48ce; exit=0; EXPECT=matched; output-sha256=0fa7eba9e524b0fb009701c93e7590c30b68227f325529386815ba930999d8ea; output-bytes=99; shell=/bin/sh; cwd=/home/user/fplo-prototyp; path=76577a30c344/16 entries
 
-- [ ] G17: CI is green on the pull request's head commit, and the pull request lists what changed, this ledger's result, the skills used, the "For Vici" list and the "For the website" list
+- [x] G17: CI is green on the pull request's head commit, and the pull request lists what changed, this ledger's result, the skills used, the "For Vici" list and the "For the website" list
+  EVIDENCE: 2026-12-09, PR #1 head 3ab0214: both runs of the tests workflow "success"; the PR body has What changed (Fplo Lotse 1.0.0), GATES.md 16 of 18, Skills and what they found, Screenshots (36), For Vici, For the website. Merged by hand as c96334b.
 
-- [ ] G18: merged by hand; once Victor switches GitHub Pages on, Pages serves 1.0.0 and the live-site workflow walks the simulation there (pending: Pages is off until Victor turns it on on 10 December 2026)
+- [ ] G18: merged by hand (done 2026-12-09, c96334b); once Victor switches GitHub Pages on, Pages serves 1.0.0 and the live-site workflow walks the simulation there (pending: Pages is off until Victor turns it on on 10 December 2026)
