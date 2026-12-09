@@ -13,9 +13,9 @@ const PICTURES = ".chart svg, .doc";
 const FIGS = ["kpi-hours", "kpi-errors", "kpi-trips", "kpi-lead"];
 // [button, the figure it must move, what the figure reads after]
 const MOVES = [
-  ["#act-read", ["kpi-hours", "0,8"]], ["#act-next", null],
+  ["#act-read", ["kpi-hours", "1,3"]], ["#act-next", null],
   ["#act-check", ["kpi-errors", "3"]], ["#act-next", null],
-  ["#act-ask", ["kpi-hours", "1,0"]], ["#act-next", null],
+  ["#act-ask", ["kpi-hours", "1,5"]], ["#act-next", null],
   ["#act-transfer", ["kpi-trips", "0"]], ["#act-next", null],
   ["#act-publish", ["kpi-lead", "8"]], ["#act-next", null]
 ];
@@ -84,7 +84,7 @@ for (const step of ["lesen", "umplanen"]) {
   }
 }
 // Undo puts each figure back
-const undoCase = [["informieren", "kpi-lead", "3"], ["umplanen", "kpi-trips", "16"], ["pruefen", "kpi-hours", "0,8"]];
+const undoCase = [["informieren", "kpi-lead", "3"], ["umplanen", "kpi-trips", "16"], ["pruefen", "kpi-hours", "1,3"]];
 for (const [step, id, back] of undoCase) {
   await p.click(`#steps [data-step='${step}'] button`); await settle(p);
   await p.click("#act-undo"); await settle(p);
@@ -93,7 +93,7 @@ for (const [step, id, back] of undoCase) {
 if (await p.evaluate(() => !!document.querySelector("#kpi-lead .vc-stat__was"))) fails.push("Undo brought the lead time back to 3 days, and the struck old value still shows");
 // the guide against the walk
 const guide = await p.evaluate(() => Object.fromEntries([...document.querySelectorAll("#guide [data-fig]")].map((x) => [x.dataset.fig, x.textContent.trim()])));
-const want = { "hours-hand": "kpi-hours=19,9", "hours-ai": "kpi-hours=1,0", errors: "kpi-errors=3", trips: "kpi-trips=16", "lead-hand": "kpi-lead=3", "lead-ai": "kpi-lead=8" };
+const want = { "hours-hand": "kpi-hours=19,9", "hours-ai": "kpi-hours=1,5", errors: "kpi-errors=3", trips: "kpi-trips=16", "lead-hand": "kpi-lead=3", "lead-ai": "kpi-lead=8" };
 for (const [fig, kv] of Object.entries(want)) {
   const shownValue = kv.split("=")[1];
   if (!guide[fig] || !guide[fig].startsWith(shownValue)) fails.push(`guide ${fig} reads "${guide[fig]}", the walk shows ${shownValue}`);

@@ -41,7 +41,7 @@ const CASE = {
     deadlineWeeks: 3
   },
   // the planner's minutes, as assumptions; hoursPerDay is the time a planner has for this Fplo beside the rest
-  effort: { readPerTrain: 12, checkPerTrain: 5, perError: 45, rotation: 180, infoBase: 120, infoPerTrain: 2, reviewPerTrain: 0.5, reviewQuery: 10, reviewRotation: 15, reviewInfo: 15, hoursPerDay: 5, answerDays: 2 },
+  effort: { readPerTrain: 12, checkPerTrain: 5, perError: 45, rotation: 180, infoBase: 120, infoPerTrain: 2, reviewPerTrain: 1, reviewCheck: 10, reviewQuery: 10, reviewRotation: 15, reviewInfo: 15, hoursPerDay: 5, answerDays: 2 },
   // the works council's notice for a change of shifts: the duty roster stands 7 days before
   crew: { noticeDays: 7, deadline: "2027-01-08" },
   passengers: { perTrain: { weekday: 140, weekend: 95 } }

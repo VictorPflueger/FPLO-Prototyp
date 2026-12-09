@@ -31,14 +31,14 @@ Die Fplo trifft am 6. Januar ein, 9 Tage vor der Sperrung und 12 Tage nach der F
 | Informieren | Wann die Fahrgäste es erfahren | Schreibt die Fahrgastinfo aus der geprüften Liste |
 | Bilanz | Planerzeit je Aufgabe | Was sich ändert, und was bleibt |
 
-Am Wochenende fahren 72 Fahrten. Von Hand braucht die Fplo 19,9 Stunden, mit dem Lotsen 1,0 Stunde; die
+Am Wochenende fahren 72 Fahrten. Von Hand braucht die Fplo 19,9 Stunden, mit dem Lotsen 1,5 Stunden; die
 Fahrgäste erfahren es 8 statt 3 Tage vorher.
 
 ## Was echt ist und was nicht
 
-- **Echt:** die Kritik und die Zahlen 62 und 81 Prozent aus der Pressemitteilung von Die Güterbahnen und mofair
-  vom 9. Dezember 2026; die Frist von drei Wochen für eine Fplo; die Bahnhöfe der Strecke und ihre Reihenfolge.
-- **Erfunden:** die Weserbergbahn, ihr Fahrplan, die Sperrung, die Fplo und ihre drei Fehler, die Fahrzeuge und
+- **Echt:** die Kritik und die Zahlen 62 und 81 Prozent (eine Aussage der InfraGO) aus der Pressemitteilung von
+  Die Güterbahnen und mofair vom 9. Dezember 2026; die Bahnhöfe der Strecke und ihre Reihenfolge.
+- **Erfunden:** die Weserbergbahn, ihr Fahrplan, die Sperrung, die Fplo und ihre drei Fehler, die Frist von drei Wochen, die Fahrzeuge und
   alle Zeitannahmen. `tools/build-data.mjs` schreibt sie nach `data/case.js`; `--check` prüft, dass beides passt.
 - **Simuliert:** der Lotse und seine KI. Die Seite hat keinen Live-Betrieb: Sie ruft kein Modell auf, verbindet
   sich mit keinem Server und speichert nichts.

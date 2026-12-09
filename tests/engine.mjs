@@ -119,12 +119,12 @@ if (!(transferAtKreiensen < E.min(D.closure.from))) fails.push(`the transfer pas
 // ---- hours, from the effort table
 const a = D.effort;
 const handMin = 40 * a.readPerTrain + 40 * a.checkPerTrain + 3 * a.perError + a.rotation + a.infoBase + 40 * a.infoPerTrain;
-const aiMin = 40 * a.reviewPerTrain + a.reviewQuery + a.reviewRotation + a.reviewInfo;
+const aiMin = 40 * a.reviewPerTrain + a.reviewCheck + a.reviewQuery + a.reviewRotation + a.reviewInfo;
 const tasks = E.tasks(D, { trainsN: 40, errorsN: 3 });
 eq("hours by hand", Math.round(E.sum(tasks, "hand") * 600) / 10, Math.round(handMin * 10) / 10);
 eq("hours by hand, shown", E.num(E.sum(tasks, "hand"), 1), "19,9");
-eq("hours with the assistant, shown", E.num(E.sum(tasks, "ai"), 1), "1,0");
-eq("hours with the assistant before any error, shown", E.num((aiMin - a.reviewQuery) / 60, 1), "0,8");
+eq("hours with the assistant, shown", E.num(E.sum(tasks, "ai"), 1), "1,5");
+eq("hours with the assistant before any error, shown", E.num((aiMin - a.reviewQuery) / 60, 1), "1,3");
 eq("hours with the errors corrected by hand, shown", E.num(E.sum(E.tasks(D, { trainsN: 40, errorsN: 3, fix: "self" }), "ai"), 1), E.num((aiMin - a.reviewQuery + 3 * a.perError) / 60, 1));
 
 // ---- dates: a plain calendar walk over working days
@@ -145,5 +145,5 @@ eq("assistant, waiting for the answer: lead time", E.schedule(D, aiMin / 60, { w
 
 for (const f of fails) console.log(`FAIL  ${f}`);
 if (fails.length) process.exit(1);
-console.log("40 trains, 3 errors, 16 trips without a vehicle, 19,9 h by hand and 1,0 h with the assistant: all recounted.");
+console.log("40 trains, 3 errors, 16 trips without a vehicle, 19,9 h by hand and 1,5 h with the assistant: all recounted.");
 console.log("ENGINE OK");

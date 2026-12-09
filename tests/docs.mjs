@@ -24,6 +24,11 @@ const n = E.affected(D).length;
 if (!readme.includes(`${n} Züge`)) fails.push(`README nennt nicht ${n} Züge`);
 if (!readme.includes(`${E.weekendTrips(D)} Fahrten`)) fails.push(`README nennt nicht ${E.weekendTrips(D)} Fahrten`);
 if (!readme.includes(D.operator)) fails.push(`README nennt das erfundene Unternehmen ${D.operator} nicht`);
+// Die Annahmen in der Anleitung sind die der Daten
+{
+  const e = D.effort, html = read("index.html");
+  for (const w of [`${e.readPerTrain} min je Zug lesen`, `${e.checkPerTrain} min je Zug abgleichen`, `${e.perError} min je Fehler`, `${e.rotation / 60} h für Fahrzeuge`, `${e.infoBase / 60} h plus ${e.infoPerTrain} min je Zug`, `${e.reviewPerTrain} min je Zug nachsehen`, `je ${Math.min(e.reviewCheck, e.reviewQuery, e.reviewRotation, e.reviewInfo)} bis ${Math.max(e.reviewCheck, e.reviewQuery, e.reviewRotation, e.reviewInfo)} min`, `${e.hoursPerDay} h am Tag`]) if (!html.includes(w)) fails.push(`die Anleitung nennt die Annahme "${w}" nicht`);
+}
 for (const f of ["index.html", "README.md", "DESIGN.md", "js/app.js"]) {
   if (/github\.com\/VictorPflueger\/FPLO-Prototyp|victorpflueger\.github\.io\/FPLO-Prototyp/i.test(read(f))) fails.push(`${f} verlinkt auf das eigene Repository oder die eigene Seite`);
 }

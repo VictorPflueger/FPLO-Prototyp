@@ -177,7 +177,7 @@
       }
     }
     for (const t of touched) {
-      if (!listed.has(`${t.day}/${t.no}`)) findings.push({ check: "complete", no: t.no, day: t.day, dir: t.dir, what: `Zug ${t.no} fährt um ${hhmm(t.at[t.from])} ab ${t.from} durch die Sperrung, fehlt aber.`, ask: `Zug ${t.no} am ${dayWords(t.day, { name: false })}, ab ${t.from} ${hhmm(t.at[t.from])}: Er fährt durch die Sperrung und fehlt in der Fplo. Wie fährt er?` });
+      if (!listed.has(`${t.day}/${t.no}`)) findings.push({ check: "complete", no: t.no, day: t.day, dir: t.dir, what: `Zug ${t.no} ab ${t.from} ${hhmm(t.at[t.from])} ist von der Sperrung betroffen, fehlt aber in der Fplo.`, ask: `Zug ${t.no} am ${dayWords(t.day, { name: false })}, ab ${t.from} ${hhmm(t.at[t.from])}: Er ist von der Sperrung betroffen, steht aber nicht in der Fplo. Bitte ergänzen Sie ihn.` });
     }
     const order = CHECKS.map((x) => x.id);
     findings.sort((a, b) => order.indexOf(a.check) - order.indexOf(b.check) || a.day.localeCompare(b.day) || a.no - b.no);
@@ -241,7 +241,7 @@
     const m = (x) => x / 60;
     return [
       { id: "read", name: "Fplo lesen und übertragen", hand: m(trainsN * a.readPerTrain), ai: m(trainsN * a.reviewPerTrain) },
-      { id: "check", name: "Mit dem Fahrplan abgleichen", hand: m(trainsN * a.checkPerTrain), ai: 0 },
+      { id: "check", name: "Mit dem Fahrplan abgleichen", hand: m(trainsN * a.checkPerTrain), ai: m(a.reviewCheck) },
       { id: "errors", name: "Fehler klären", hand: m(errorsN * a.perError), ai: fix === "self" ? m(errorsN * a.perError) : m(a.reviewQuery) },
       { id: "rotation", name: "Fahrzeuge und Dienste umplanen", hand: m(a.rotation), ai: m(a.reviewRotation) },
       { id: "info", name: "Fahrgastinfo schreiben", hand: m(a.infoBase + trainsN * a.infoPerTrain), ai: m(a.reviewInfo) }

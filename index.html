@@ -42,7 +42,7 @@
       <div class="vc-header__actions">
         <button type="button" class="vc-button vc-button--secondary vc-button--sm" data-vc-guide-open="guide"><span class="vc-icon vc-icon--info" aria-hidden="true"></span>So geht’s</button>
         <span class="vc-tooltip-anchor">
-          <button type="button" class="vc-icon-button" data-vc-theme-toggle aria-labelledby="tip-theme"><span class="vc-icon vc-icon--moon vc-when-light" aria-hidden="true"></span><span class="vc-icon vc-icon--sun vc-when-dark" aria-hidden="true"></span></button>
+          <button type="button" class="vc-icon-button" data-vc-theme-toggle aria-label="Dunkles Design"><span class="vc-icon vc-icon--moon vc-when-light" aria-hidden="true"></span><span class="vc-icon vc-icon--sun vc-when-dark" aria-hidden="true"></span></button>
           <span class="vc-tooltip vc-tooltip--bottom" role="tooltip" id="tip-theme">Helles oder dunkles Design</span>
         </span>
       </div>
@@ -54,7 +54,7 @@
     <section class="vc-screen__head" aria-label="Dieser Schritt">
       <div class="head-text">
         <h1 class="vc-claim" id="claim" tabindex="-1">Die Fplo kommt <mark>9 Tage</mark> vor der Sperrung.</h1>
-        <p class="sub">Ein Assistent mit KI liest, prüft und setzt Fahrplananordnungen (Fplo) für ein Bahnunternehmen um. Erfundene Daten.</p>
+        <p class="sub">Ein Assistent mit KI hilft einem Bahnunternehmen, eine verspätete Fahrplananordnung (Fplo) zu lesen, zu prüfen und umzusetzen. Jeden Schritt geben Sie frei. Erfundene Daten.</p>
         <p class="relation" id="relation" data-vc-relation>Links steht, was Fplo und Fahrplan zeigen. Rechts steht, was der Lotse daraus macht.</p>
       </div>
       <div class="vc-figures" role="group" aria-label="Kennzahlen">
@@ -127,9 +127,9 @@
       <div class="vc-guide__chapters">
         <section class="vc-guide__chapter" data-vc-chapter="what" data-vc-nav="Worum es geht">
           <h3>Fahrplananordnungen, die zu spät kommen</h3>
-          <p class="vc-guide__lead">Vor jeder Baustelle schickt die InfraGO (Netzgesellschaft der Deutschen Bahn) den Bahnunternehmen eine Fahrplananordnung, kurz Fplo. Im Winter 2026 kommen viele zu spät und mit Fehlern, und die Planerinnen arbeiten sie von Hand ab.</p>
+          <p class="vc-guide__lead">Vor jeder Baustelle schickt die InfraGO (Netzgesellschaft der Deutschen Bahn) den Bahnunternehmen die neuen Fahrpläne, als Feinplanungsergebnis und als Fahrplananordnung, kurz Fplo. Im Winter 2026 kommen viele zu spät und mit Fehlern, und die Planerinnen arbeiten sie von Hand ab.</p>
           <div class="vc-table-wrap"><table class="vc-table vc-table--compact">
-            <caption>Was der Lotse übernimmt, und Sie geben frei</caption>
+            <caption>Was der Lotse übernimmt und was Sie freigeben</caption>
             <tbody>
               <tr><th scope="row">Lesen</th><td>Liest die Fplo und macht daraus eine Zeile je Zug</td></tr>
               <tr><th scope="row">Prüfen</th><td>Gleicht jede Zeile mit dem eigenen Fahrplan ab und schreibt die Rückfrage</td></tr>
@@ -145,21 +145,22 @@
             <caption>Kennzahlen</caption>
             <thead><tr><th scope="col">Kennzahl</th><th scope="col">Was sie misst</th><th scope="col" class="vc-num">In diesem Fall</th></tr></thead>
             <tbody>
-              <tr><th scope="row">Planerzeit</th><td>Stunden, die eine Planerin für diese Fplo braucht. Von Hand gehört das Klären der Fehler dazu.</td><td class="vc-num"><span data-fig="hours-hand">19,9 h</span>, dann <span data-fig="hours-ai">1,0 h</span></td></tr>
-              <tr><th scope="row">Fehler gefunden</th><td>Zeilen der Fplo, die nicht zum eigenen Fahrplan passen</td><td class="vc-num">0, dann <span data-fig="errors">3</span></td></tr>
-              <tr><th scope="row">Fahrten ohne Fahrzeug</th><td>Fahrten am Wochenende südlich der Sperrung, für die kein Zug bereitsteht</td><td class="vc-num"><span data-fig="trips">16</span>, dann 0</td></tr>
+              <tr><th scope="row">Planerzeit</th><td>Stunden, die eine Planerin für diese Fplo braucht. Von Hand gehört das Klären der Fehler dazu.</td><td class="vc-num"><span data-fig="hours-hand">19,9 h</span>, dann <span data-fig="hours-ai">1,5 h</span></td></tr>
+              <tr><th scope="row">Fehler gefunden</th><td>Abweichungen der Fplo vom eigenen Fahrplan: falsche Zeilen und fehlende Züge</td><td class="vc-num">0, dann <span data-fig="errors">3</span></td></tr>
+              <tr><th scope="row">Fahrten ohne Fahrzeug</th><td>Fahrten am Wochenende südlich der Sperrung, für die kein Zug bereitsteht</td><td class="vc-num"><span data-fig="trips">16</span> nach dem Abgleich, dann 0</td></tr>
               <tr><th scope="row">Vorlauf Fahrgastinfo</th><td>Tage zwischen der Fahrgastinfo und dem Beginn der Sperrung</td><td class="vc-num"><span data-fig="lead-hand">3 Tage</span>, dann <span data-fig="lead-ai">8 Tage</span></td></tr>
             </tbody>
           </table></div>
+          <p class="guide-note">Die Annahmen von Hand: 12 min je Zug lesen und übertragen, 5 min je Zug abgleichen, 45 min je Fehler. Dazu 3 h für Fahrzeuge und Dienste und für die Fahrgastinfo 2 h plus 2 min je Zug. Mit dem Lotsen: 1 min je Zug nachsehen, je 10 bis 15 min für Abgleich, Rückfrage, Fahrzeuge und Texte. Eine Planerin hat 5 h am Tag für diese Fplo.</p>
         </section>
         <section class="vc-guide__chapter" data-vc-chapter="real" data-vc-nav="Was echt ist">
           <h3>Echter Anlass, erfundener Fall</h3>
-          <p class="vc-guide__lead">Die Kritik stammt aus einer Pressemitteilung von Die Güterbahnen und mofair vom Dezember 2026, der Fall des Lotsen ist erfunden.</p>
+          <p class="vc-guide__lead">Die Kritik stammt aus einer Pressemitteilung der Verbände Die Güterbahnen und mofair vom Dezember 2026. Der Fall ist erfunden.</p>
           <div class="vc-table-wrap"><table class="vc-table vc-table--compact">
             <caption>Woher alles kommt</caption>
             <tbody>
-              <tr><th scope="row">Echt</th><td>Bis Ende Januar 2027 nur 62 % der Baufahrpläne, bis Ende Februar 81 %. Die Frist für eine Fplo: drei Wochen vor der Baustelle. Die Bahnhöfe der Strecke.</td></tr>
-              <tr><th scope="row">Erfunden</th><td>Die Weserbergbahn, ihre Linie R2, die Sperrung, die Fplo mit ihren drei Fehlern, die Fahrzeuge und die Zeitannahmen</td></tr>
+              <tr><th scope="row">Echt</th><td>Nach Aussage der InfraGO bis Ende Januar 2027 nur 62 % der Baufahrpläne, bis Ende Februar 81 %. Die Bahnhöfe der Strecke.</td></tr>
+              <tr><th scope="row">Erfunden</th><td>Die Weserbergbahn, ihre Linie R2, die Sperrung, die Fplo mit ihren drei Fehlern, die Frist von drei Wochen, die Fahrzeuge und die Zeitannahmen</td></tr>
               <tr><th scope="row">Simuliert</th><td>Der Lotse und seine KI</td></tr>
               <tr><th scope="row">Nichts wird gesendet</th><td>Die Seite ruft keine KI auf und verbindet sich mit keinem Server</td></tr>
             </tbody>
@@ -169,12 +170,12 @@
           <h3>In sechs Minuten zeigen</h3>
           <p class="vc-guide__lead">Eine Minute je Schritt. Der Knopf in der Leiste, ein Schritt im Band oder die Pfeiltasten führen weiter.</p>
           <ol class="vc-guide__path">
-            <li><strong>Eingang. Drücken Sie Fplo einlesen lassen.</strong> <span class="vc-guide__say">„Die Fplo kommt 9 Tage vor der Sperrung. Von Hand braucht sie 19,9 Stunden.“</span> <span class="vc-guide__time">1 min</span></li>
+            <li><strong>Eingang. Drücken Sie Fplo einlesen lassen.</strong> <span class="vc-guide__say">„Die Fplo kommt 12 Tage zu spät, 9 Tage vor der Sperrung. Von Hand braucht sie 19,9 Stunden.“</span> <span class="vc-guide__time">1 min</span></li>
             <li><strong>Lesen. Drücken Sie Mit dem Fahrplan abgleichen.</strong> <span class="vc-guide__say">„Aus 12 Seiten werden 40 Zeilen, eine je Zug.“</span> <span class="vc-guide__time">1 min</span></li>
             <li><strong>Prüfen. Drücken Sie Rückfrage senden.</strong> <span class="vc-guide__say">„Drei Zeilen stimmen nicht. Die Rückfrage an die InfraGO schreibt der Lotse.“</span> <span class="vc-guide__time">1 min</span></li>
-            <li><strong>Umplanen. Drücken Sie Überführung freigeben.</strong> <span class="vc-guide__say">„16 Fahrten hätten kein Fahrzeug. Ein Reservezug am Freitagabend löst das.“</span> <span class="vc-guide__time">1 min</span></li>
+            <li><strong>Umplanen. Drücken Sie Überführung freigeben.</strong> <span class="vc-guide__say">„16 Fahrten hätten kein Fahrzeug. Ein Reservefahrzeug am Freitagabend löst das.“</span> <span class="vc-guide__time">1 min</span></li>
             <li><strong>Informieren. Drücken Sie Freigeben und veröffentlichen.</strong> <span class="vc-guide__say">„Die Fahrgäste erfahren es 8 Tage vorher, nicht 3.“</span> <span class="vc-guide__time">1 min</span></li>
-            <li><strong>Bilanz. Zeigen Sie auf die Kennzahlen.</strong> <span class="vc-guide__say">„Der Lotse spart fast 19 Stunden. Die Fplo muss trotzdem pünktlich kommen.“</span> <span class="vc-guide__time">1 min</span></li>
+            <li><strong>Bilanz. Zeigen Sie auf die Kennzahlen.</strong> <span class="vc-guide__say">„Der Lotse spart gut 18 Stunden. Die Fplo muss trotzdem pünktlich kommen.“</span> <span class="vc-guide__time">1 min</span></li>
           </ol>
         </section>
       </div>
