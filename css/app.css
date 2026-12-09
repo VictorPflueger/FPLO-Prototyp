@@ -1,0 +1,186 @@
+/* Fplo Lotse: die Seite um Vici 2.0 (vici/dist/vici.min.css, zuerst geladen).
+ *
+ * Der Bildschirm ist Vicis (vc-screen): das Band, die Aussage mit ihren Kennzahlen, zwei Abbildungen, die Leiste
+ * und die Signatur. Diese Regeln legen nur aus, was Fplo Lotse gehört: den Zeitstrahl, die Seite der Fplo, die
+ * Strecke, den Bildfahrplan, die Fahrzeuge und die Stunden. Jede Farbe ist ein Rollen-Token, damit beide Designs
+ * folgen; Ecken bleiben eckig. Was jede Farbe bedeutet:
+ *   grau (--vc-data-rest)          alles, worum es gerade nicht geht
+ *   der Punkt (--vc-data-point)    das eine, worum es in der Abbildung geht
+ *   info (--vc-info-*)             was die KI geschrieben, gefunden oder vorgeschlagen hat (Vicis KI-Farbe)
+ *   Tinte und Marker               Sie: Ihre Entscheidung und was sie bewegt hat
+ */
+
+/* ---------------------------------------------------------------- der Bildschirm */
+
+.vc-screen__body { --vc-screen-split: minmax(0, 7fr) minmax(0, 5fr); }
+body:is([data-step="pruefen"], [data-step="informieren"]) .vc-screen__body { --vc-screen-split: minmax(0, 1fr) minmax(0, 1fr); }
+body[data-step="eingang"] .vc-screen__body { --vc-screen-split: minmax(0, 3fr) minmax(0, 2fr); }
+
+.head-text { min-width: 0; }
+.relation { margin: var(--vc-space-1) 0 0; color: var(--vc-text-muted); font-size: var(--vc-font-size-sm); }
+#claim:focus, #main:focus { outline: none; }
+.vc-figures .vc-stat__value { white-space: nowrap; }
+.vc-claim mark { white-space: nowrap; }
+.vc-figures .vc-stat__was { display: block; width: fit-content; line-height: 1.2; }
+@media (max-width: 74.99em) and (min-width: 48em) {
+  .vc-screen__head { grid-template-columns: minmax(0, 1fr); row-gap: var(--vc-space-3); }
+}
+
+.panel { min-width: 0; }
+.panel > .vc-exhibit { margin: 0; }
+.stage-body, .story-body { display: grid; gap: var(--vc-space-3); min-width: 0; }
+.stage-body > p, .story-body > p { margin: 0; text-wrap: pretty; }
+.stage-note { color: var(--vc-text-muted); font-size: var(--vc-font-size-sm); }
+
+/* ---------------------------------------------------------------- Grafiken */
+
+.chart { min-width: 0; }
+.chart svg { display: block; max-width: 100%; height: auto; overflow: visible; }
+.chart text { font-family: var(--vc-font-text); font-size: 14px; fill: var(--vc-text); }
+.chart .ax { fill: var(--vc-chart-axis); font-variant-numeric: tabular-nums; }
+.chart .pt-ax { fill: var(--vc-point); font-weight: 600; }
+.chart .lab { font-weight: 600; }
+.chart .lab.muted { fill: var(--vc-text-muted); font-weight: 400; }
+.chart .lab.pt { fill: var(--vc-point); }
+.chart .grid { stroke: var(--vc-chart-grid); stroke-width: 1; }
+.chart .limit { stroke: var(--vc-data-point); stroke-width: 2; }
+.chart .call { stroke: var(--vc-border-strong); stroke-width: 1; stroke-dasharray: 3 3; }
+.chart .closed { fill: var(--vc-bg-subtle); stroke: var(--vc-border-strong); stroke-width: 1; stroke-dasharray: 4 3; }
+.chart .lab-bg { fill: var(--vc-bg); }
+.chart .bar-rest { fill: var(--vc-data-rest); }
+.chart .bar-pt { fill: var(--vc-data-point); }
+.chart .bar-bus { fill: none; stroke: var(--vc-data-rest); stroke-width: 1.5; stroke-dasharray: 4 3; }
+.chart .halo { paint-order: stroke; stroke: var(--vc-bg); stroke-width: 4px; stroke-linejoin: round; }
+.chart .track { stroke: var(--vc-data-rest); stroke-width: 4; }
+.chart .track-pt { stroke: var(--vc-data-point); stroke-width: 6; stroke-dasharray: 8 4; }
+.chart .stop { fill: var(--vc-bg); stroke: var(--vc-text); stroke-width: 1.5; }
+.chart .stop-pt { fill: var(--vc-data-point); }
+.chart .tt { stroke: var(--vc-data-rest); stroke-width: 1.5; }
+.chart .tt-bus { stroke: var(--vc-data-rest); stroke-width: 1.5; stroke-dasharray: 3 3; }
+.chart .tt-pt { stroke: var(--vc-data-point); stroke-width: 2.5; }
+.chart .tt-pt-bus { stroke: var(--vc-data-point); stroke-width: 2; stroke-dasharray: 3 3; }
+.chart .tt-ghost { stroke: var(--vc-data-point); stroke-width: 2; stroke-dasharray: 1 4; stroke-linecap: square; }
+.chart .mk { fill: var(--vc-bg); stroke: var(--vc-data-point); stroke-width: 2; }
+.chart .mk-t { fill: var(--vc-point); font-weight: 700; font-size: 13px; }
+
+.legend { display: flex; flex-wrap: wrap; gap: var(--vc-space-1) var(--vc-space-4); margin: 0; padding: 0; list-style: none; color: var(--vc-text-muted); font-size: var(--vc-font-size-sm); }
+.legend li { display: inline-flex; align-items: center; gap: var(--vc-space-2); margin: 0; }
+.legend li::before { content: none; }
+.key { display: inline-block; flex: none; width: 1.25rem; height: 0.75rem; background: var(--vc-data-rest); }
+.key--pt { background: var(--vc-data-point); }
+.key--ghost { background: none; border-top: 2px dotted var(--vc-data-point); block-size: 0; align-self: center; }
+.key--bus { height: 0; border-top: 2px dashed var(--vc-data-rest); background: none; }
+
+/* ---------------------------------------------------------------- Eingang */
+
+.stage-body > .mail { display: flex; align-items: flex-start; gap: var(--vc-space-2); padding: var(--vc-space-2) var(--vc-space-3); border: 1px solid var(--vc-border); background: var(--vc-bg-subtle); font-size: var(--vc-font-size-sm); }
+.mail .vc-icon { flex: none; margin-top: 0.15em; }
+.work .sum th, .work .sum td { font-weight: var(--vc-weight-semibold); border-top: 1px solid var(--vc-border-strong); }
+.work .sum.is-point th, .work .sum.is-point td { background: var(--vc-highlight); }
+.rows td:first-child { white-space: nowrap; }
+
+/* ---------------------------------------------------------------- Lesen */
+
+.doc { position: relative; display: grid; gap: var(--vc-space-1); padding: var(--vc-space-3) var(--vc-space-3) var(--vc-space-2); border: 1px solid var(--vc-border-strong); background: var(--vc-bg); box-shadow: 4px 4px 0 var(--vc-bg-subtle); }
+.doc pre { margin: 0; border: 0; background: none; border-radius: 0; font-family: var(--vc-font-mono); font-size: var(--vc-font-size-sm); line-height: 1.45; white-space: pre-wrap; overflow-wrap: anywhere; }
+.doc-head { padding: 0 0 var(--vc-space-1); border-bottom: 1px solid var(--vc-border); color: var(--vc-text); }
+.doc-block { padding: var(--vc-space-1) var(--vc-space-2); border-left: 2px solid transparent; color: var(--vc-text-muted); }
+.doc-block.is-point { border-left-color: var(--vc-data-point); background: var(--vc-highlight); color: var(--vc-text); }
+.doc-page, .doc-more { margin: 0; color: var(--vc-text-muted); font-size: var(--vc-font-size-sm); }
+.doc-page { position: absolute; top: var(--vc-space-1); right: var(--vc-space-3); }
+.rows tr.is-point th, .rows tr.is-point td { background: var(--vc-highlight); }
+.counts { color: var(--vc-text-muted); font-size: var(--vc-font-size-sm); }
+
+/* ---------------------------------------------------------------- Prüfen */
+
+.checks .ck { width: 2rem; }
+.checks .vc-icon--success { color: var(--vc-text-muted); }
+.checks .vc-icon--warning { color: var(--vc-point); }
+.checks th[scope="row"] { font-weight: var(--vc-weight-medium); }
+.checks tr.is-flag th, .checks tr.is-flag td { color: var(--vc-point); }
+.finds { display: grid; gap: var(--vc-space-hair); margin: 0; padding-inline-start: var(--vc-space-6); font-size: var(--vc-font-size-sm); }
+.finds li { margin: 0; }
+.draft { margin: var(--vc-space-1) 0 0; font-family: var(--vc-font-text); font-size: var(--vc-font-size-sm); white-space: pre-wrap; overflow-wrap: anywhere; }
+.msg-state { display: flex; align-items: center; gap: var(--vc-space-1); margin: var(--vc-space-1) 0 0; font-size: var(--vc-font-size-sm); font-weight: var(--vc-weight-semibold); }
+
+/* ---------------------------------------------------------------- Umplanen, Informieren */
+
+.compare { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--vc-space-3); }
+.compare-col { padding: var(--vc-space-2) var(--vc-space-3); border-top: var(--vc-exhibit-rule) solid var(--vc-border); background: var(--vc-bg-subtle); }
+.compare-col.is-now { border-top-color: var(--vc-data-point); }
+.compare-col p { margin: 0; }
+.compare-h { color: var(--vc-text-muted); font-size: var(--vc-font-size-sm); font-weight: var(--vc-weight-semibold); }
+.compare-v { font-family: var(--vc-font-display); font-size: var(--vc-font-size-2xl); line-height: 1.15; font-variant-numeric: tabular-nums; }
+.compare-n { color: var(--vc-text-muted); font-size: var(--vc-font-size-sm); }
+.vc-callout__body > p { margin: var(--vc-space-1) 0 0; }
+.draft-h { color: var(--vc-text-muted); font-size: var(--vc-font-size-sm); font-weight: var(--vc-weight-semibold); }
+.draft-t { font-size: var(--vc-font-size-sm); }
+
+/* ---------------------------------------------------------------- Bilanz, Protokoll, Leiste, Liste */
+
+.sum-table th[scope="row"] { font-weight: var(--vc-weight-medium); }
+.log { font-size: var(--vc-font-size-sm); }
+.log > summary { display: flex; align-items: center; width: fit-content; min-block-size: 24px; color: var(--vc-text-muted); cursor: pointer; }
+.log ol { display: grid; gap: var(--vc-space-hair); margin: var(--vc-space-1) 0 0; }
+.log time { color: var(--vc-text-muted); font-variant-numeric: tabular-nums; }
+.move-actions { display: flex; flex-wrap: wrap; gap: var(--vc-space-2); }
+.move-actions:empty { display: none; }
+.list-dialog { width: min(52rem, calc(100vw - 2rem)); }
+.vc-guide .guide-figures td:nth-child(2) { min-width: 14rem; }
+.vc-guide .guide-figures th[scope="row"] { white-space: nowrap; }
+
+/* ---------------------------------------------------------------- Laden */
+
+.boot { position: fixed; inset: 0; z-index: var(--vc-z-overlay); display: grid; place-items: center; padding: var(--vc-space-6); background: var(--vc-bg); transition: opacity var(--vc-duration-base) var(--vc-ease-standard); }
+.boot[data-state="done"] { opacity: 0; pointer-events: none; }
+.boot-card { width: min(40rem, 100%); }
+.boot-brand { display: flex; align-items: center; gap: var(--vc-space-4); margin: 0 0 var(--vc-space-5); font-family: var(--vc-font-display); font-size: var(--vc-font-size-3xl); }
+.boot-status { display: flex; align-items: center; gap: var(--vc-space-3); margin: 0; font-size: var(--vc-font-size-lg); }
+
+/* ---------------------------------------------------------------- Größen */
+
+/* Ein Laptop mit 1280 × 720 in einem Call: Der Kopf bleibt knapp, damit die erste Abbildung und die Leiste stehen. */
+@media (max-height: 820px) and (min-width: 1000px) {
+  .vc-screen__head { padding-block: var(--vc-space-3); }
+  .vc-screen__head .vc-claim { margin-bottom: var(--vc-space-1); }
+  .vc-screen__body { padding-block: var(--vc-space-3); }
+  .vc-turn { padding-block: var(--vc-space-3); }
+  .doc { padding-block: var(--vc-space-3) var(--vc-space-2); gap: var(--vc-space-1); }
+  .story-body .vc-table--compact :is(th, td) { padding-block: 0.3rem; }
+}
+@media (max-width: 47.99em) {
+  .compare { grid-template-columns: minmax(0, 1fr); }
+}
+/* Telefone und kurze Fenster, wo der Bildschirm als eine Seite scrollt: Die Leiste bleibt unten angeheftet, damit die
+   nächste Handlung immer in Reichweite ist. Sie hält die Frage in höchstens zwei Zeilen und die Knöpfe in einer Reihe. */
+@media (max-width: 999.98px), (max-height: 599.98px) {
+  html { scroll-padding-bottom: 10rem; }
+  #move.vc-turn {
+    position: sticky;
+    bottom: 0;
+    z-index: var(--vc-z-sticky, 10);
+    gap: var(--vc-space-2);
+    padding-block: var(--vc-space-2) calc(var(--vc-space-2) + env(safe-area-inset-bottom, 0px));
+  }
+  #move .vc-turn__title { display: none; }
+  #move .vc-turn__text { flex: 1 1 100%; min-width: 0; font-size: var(--vc-font-size-sm); }
+  #move-text { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; }
+  #move .move-actions { display: grid; flex: 1 1 100%; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: var(--vc-space-2); }
+  #move .move-actions:empty { display: none; }
+  #move .vc-button { justify-content: center; min-width: 0; white-space: normal; text-align: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .boot { transition: none; }
+}
+
+/* Die vier Kennzahlen stehen auf einer Linie: Jede hält die Zeile für den alten Wert frei, auch ohne ihn. */
+@media (min-width: 48em) and (min-height: 821px) {
+  .vc-figures .vc-stat__was { display: block; inline-size: fit-content; block-size: 1.5rem; line-height: 1.5rem; margin: 0; vertical-align: 0; }
+  .vc-figures .vc-stat__value:not(:has(.vc-stat__was))::before { content: ""; display: block; block-size: 1.5rem; }
+}
+/* Telefon: die Seitenzahl der Fplo steht über dem Text, nicht auf ihm; die Schritte im Band haben 24 px Ziele. */
+@media (max-width: 47.99em) {
+  .doc-page { position: static; margin-block-end: var(--vc-space-1); }
+  #steps .vc-step__button { min-inline-size: 24px; }
+}
+#steps { overflow-y: clip; }

@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!-- Alles kommt von dieser Seite, und sie verbindet sich mit nichts: Es ist eine Simulation. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Fplo Lotse zeigt in sechs Schritten, wie ein Assistent mit KI einem Bahnunternehmen hilft, eine verspätete Fahrplananordnung zu lesen, zu prüfen und umzusetzen. Simulation mit erfundenen Daten.">
+  <title>Fplo Lotse · Prototyp für Fahrplananordnungen</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="vici/dist/vici.min.css">
+  <link rel="stylesheet" href="css/app.css">
+  <!-- Vicis Design, bevor die Seite gezeichnet wird: die Wahl der Besucherin, sonst das System. -->
+  <script src="vici/dist/vici-theme.js"></script>
+  <script src="vici/dist/vici.js" defer></script>
+  <script src="data/case.js" defer></script>
+  <script src="js/engine.js" defer></script>
+  <script src="js/glossary.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body class="vc-screen" data-step="eingang">
+  <a class="vc-skip-link" href="#main">Zum Schritt springen</a>
+
+  <!-- Das Band: Name mit dem Symbol der Karte, SIMULATION, die sechs Schritte, die Anleitung und das Design. -->
+  <header class="vc-header">
+    <div class="vc-header__inner">
+      <span class="vc-header__brand"><span class="vc-icon vc-icon--memo" aria-hidden="true"></span>Fplo Lotse</span>
+      <span class="vc-tooltip-anchor">
+        <span class="vc-tag vc-tag--lg" id="mode-tag" tabindex="0" aria-describedby="tip-mode">SIMULATION</span>
+        <span class="vc-tooltip vc-tooltip--bottom" role="tooltip" id="tip-mode">Eine Simulation mit erfundenen Daten: Bahnunternehmen, Fahrplan, Baustelle und Fplo sind ausgedacht, und keine KI wird aufgerufen.</span>
+      </span>
+      <ol class="vc-stepper" id="steps" aria-label="Der Ablauf">
+        <li class="vc-step vc-step--current" data-step="eingang"><button type="button" class="vc-step__button" aria-current="step"><span class="vc-step__marker">1</span><span class="vc-step__label">Eingang</span></button></li>
+        <li class="vc-step" data-step="lesen"><button type="button" class="vc-step__button" disabled><span class="vc-step__marker">2</span><span class="vc-step__label">Lesen</span></button></li>
+        <li class="vc-step" data-step="pruefen"><button type="button" class="vc-step__button" disabled><span class="vc-step__marker">3</span><span class="vc-step__label">Prüfen</span></button></li>
+        <li class="vc-step" data-step="umplanen"><button type="button" class="vc-step__button" disabled><span class="vc-step__marker">4</span><span class="vc-step__label">Umplanen</span></button></li>
+        <li class="vc-step" data-step="informieren"><button type="button" class="vc-step__button" disabled><span class="vc-step__marker">5</span><span class="vc-step__label">Informieren</span></button></li>
+        <li class="vc-step" data-step="bilanz"><button type="button" class="vc-step__button" disabled><span class="vc-step__marker">6</span><span class="vc-step__label">Bilanz</span></button></li>
+      </ol>
+      <div class="vc-header__actions">
+        <button type="button" class="vc-button vc-button--secondary vc-button--sm" data-vc-guide-open="guide"><span class="vc-icon vc-icon--info" aria-hidden="true"></span>So geht’s</button>
+        <span class="vc-tooltip-anchor">
+          <button type="button" class="vc-icon-button" data-vc-theme-toggle aria-label="Dunkles Design"><span class="vc-icon vc-icon--moon vc-when-light" aria-hidden="true"></span><span class="vc-icon vc-icon--sun vc-when-dark" aria-hidden="true"></span></button>
+          <span class="vc-tooltip vc-tooltip--bottom" role="tooltip" id="tip-theme">Helles oder dunkles Design</span>
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <main class="vc-screen__main" id="main" tabindex="-1">
+    <!-- Die Aussage des Schritts, ihre Zahl unter dem Marker, und die vier Kennzahlen. -->
+    <section class="vc-screen__head" aria-label="Dieser Schritt">
+      <div class="head-text">
+        <h1 class="vc-claim" id="claim" tabindex="-1">Die Fplo kommt <mark>9 Tage</mark> vor der Sperrung.</h1>
+        <p class="sub">Ein Assistent mit KI hilft einem Bahnunternehmen, eine verspätete Fahrplananordnung (Fplo) zu lesen, zu prüfen und umzusetzen. Jeden Schritt geben Sie frei. Erfundene Daten.</p>
+        <p class="relation" id="relation" data-vc-relation>Links steht, was Fplo und Fahrplan zeigen. Rechts steht, was der Lotse daraus macht.</p>
+      </div>
+      <div class="vc-figures" role="group" aria-label="Kennzahlen">
+        <div class="vc-stat" id="kpi-hours" data-vc-kpi="Planerzeit">
+          <p class="vc-stat__label">Planerzeit</p>
+          <p class="vc-stat__value">19,9<span class="vc-stat__unit">h</span></p>
+          <p class="vc-stat__note" id="kpi-hours-note">für diese Fplo, von Hand</p>
+        </div>
+        <div class="vc-stat" id="kpi-errors" data-vc-kpi="Fehler gefunden">
+          <p class="vc-stat__label">Fehler gefunden</p>
+          <p class="vc-stat__value">0</p>
+          <p class="vc-stat__note" id="kpi-errors-note">Fplo noch nicht geprüft</p>
+        </div>
+        <div class="vc-stat" id="kpi-trips" data-vc-kpi="Fahrten ohne Fahrzeug">
+          <p class="vc-stat__label">Fahrten ohne Fahrzeug</p>
+          <p class="vc-stat__value">0</p>
+          <p class="vc-stat__note" id="kpi-trips-note">im gültigen Umlaufplan</p>
+        </div>
+        <div class="vc-stat" id="kpi-lead" data-vc-kpi="Vorlauf Fahrgastinfo">
+          <p class="vc-stat__label">Vorlauf Fahrgastinfo</p>
+          <p class="vc-stat__value">3<span class="vc-stat__unit">Tage</span></p>
+          <p class="vc-stat__note" id="kpi-lead-note">von Hand: Info am 12. Januar</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Zwei Felder je Schritt: links, was Fplo und Fahrplan zeigen, rechts, was der Lotse daraus macht. -->
+    <div class="vc-screen__body" id="body" role="region" aria-label="Abbildungen">
+      <section class="panel" data-vc-panel aria-labelledby="stage-no">
+        <p class="vc-panel-label" id="stage-label">Was Fplo und Fahrplan zeigen</p>
+        <figure class="vc-exhibit stage">
+          <figcaption><span class="vc-exhibit__no" id="stage-no">Abbildung 1.1</span><span id="stage-title">Fristen bis zur Sperrung</span></figcaption>
+          <div class="stage-body" id="stage-body"><p class="vc-empty">Die Seite lädt.</p></div>
+          <p class="vc-exhibit__source" id="stage-source">Quelle: erfundener Fall.</p>
+        </figure>
+      </section>
+      <section class="panel" data-vc-panel aria-labelledby="story-no">
+        <p class="vc-panel-label" id="story-label">Was der Lotse daraus macht</p>
+        <figure class="vc-exhibit story">
+          <figcaption><span class="vc-exhibit__no" id="story-no">Abbildung 1.2</span><span id="story-title">Die Fplo im Postfach</span></figcaption>
+          <div class="story-body" id="story-body"><p>Die Fplo kommt als Datei mit 12 Seiten.</p></div>
+          <p class="vc-exhibit__source" id="story-source">Quelle: erfundener Fall.</p>
+        </figure>
+      </section>
+    </div>
+
+    <!-- Die Leiste: was jetzt zu entscheiden ist, und die Knöpfe. Nichts geht von selbst weiter. -->
+    <div class="vc-turn" role="region" aria-label="Ihre Entscheidung" id="move">
+      <p class="vc-turn__text"><strong class="vc-turn__title" id="move-title">Sie sind dran</strong><span id="move-text">Geben Sie die Fplo dem Lotsen.</span></p>
+      <div class="move-actions" id="move-actions"></div>
+    </div>
+    <p class="vc-visually-hidden" id="announce" aria-live="polite"></p>
+
+    <!-- Die Liste hinter einer Zahl: jede Zahl von Zügen oder Fahrten öffnet sie, gefiltert auf das, was sie zählt. -->
+    <dialog class="vc-dialog list-dialog" id="list" aria-labelledby="list-title">
+      <header class="vc-dialog__header">
+        <h2 class="vc-dialog__title" id="list-title">Zugfahrten</h2>
+        <button type="button" class="vc-icon-button" data-vc-close aria-label="Schließen"><span class="vc-icon vc-icon--close" aria-hidden="true"></span></button>
+      </header>
+      <div class="vc-dialog__body" id="list-body"></div>
+    </dialog>
+
+    <!-- So geht’s: Vicis Anleitung. vici.js öffnet sie einmal je Tab; ?guide=0 hält sie zu, ?guide=present öffnet
+         das Skript für Vortragende. tests/story.mjs prüft ihre Zahlen gegen die Engine. -->
+    <dialog class="vc-dialog vc-guide" id="guide" aria-labelledby="guide-title" data-vc-guide data-vc-guide-auto data-vc-guide-count="{n} von {total}" data-vc-guide-rail="Kapitel">
+      <header class="vc-dialog__header">
+        <h2 class="vc-dialog__title" id="guide-title">So funktioniert der Prototyp</h2>
+        <button type="button" class="vc-icon-button" data-vc-close aria-label="Schließen"><span class="vc-icon vc-icon--close" aria-hidden="true"></span></button>
+      </header>
+      <div class="vc-guide__chapters">
+        <section class="vc-guide__chapter" data-vc-chapter="what" data-vc-nav="Worum es geht">
+          <h3>Fahrplananordnungen, die zu spät kommen</h3>
+          <p class="vc-guide__lead">Vor jeder Baustelle schickt die InfraGO (Netzgesellschaft der Deutschen Bahn) den Bahnunternehmen die neuen Fahrpläne, als Feinplanungsergebnis und als Fahrplananordnung, kurz Fplo. Im Winter 2026 kommen viele zu spät und mit Fehlern, und die Planerinnen arbeiten sie von Hand ab.</p>
+          <div class="vc-table-wrap"><table class="vc-table vc-table--compact">
+            <caption>Was der Lotse übernimmt und was Sie freigeben</caption>
+            <tbody>
+              <tr><th scope="row">Lesen</th><td>Liest die Fplo und macht daraus eine Zeile je Zug</td></tr>
+              <tr><th scope="row">Prüfen</th><td>Gleicht jede Zeile mit dem eigenen Fahrplan ab und schreibt die Rückfrage</td></tr>
+              <tr><th scope="row">Umplanen</th><td>Findet Fahrten ohne Fahrzeug und schlägt eine Lösung vor</td></tr>
+              <tr><th scope="row">Informieren</th><td>Schreibt die Fahrgastinfo für Auskunft und Aushang</td></tr>
+            </tbody>
+          </table></div>
+        </section>
+        <section class="vc-guide__chapter" data-vc-chapter="how" data-vc-nav="So funktioniert es">
+          <h3>Sechs Schritte und vier Kennzahlen</h3>
+          <p class="vc-guide__lead">Links steht in jedem Schritt, was Fplo und Fahrplan zeigen, rechts, was der Lotse daraus macht. Sie entscheiden in der Leiste unten, und Ihre Entscheidungen bewegen die vier Kennzahlen.</p>
+          <div class="vc-table-wrap"><table class="vc-table vc-table--compact guide-figures">
+            <caption>Kennzahlen</caption>
+            <thead><tr><th scope="col">Kennzahl</th><th scope="col">Was sie misst</th><th scope="col" class="vc-num">In diesem Fall</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Planerzeit</th><td>Stunden, die eine Planerin für diese Fplo braucht. Von Hand gehört das Klären der Fehler dazu.</td><td class="vc-num"><span data-fig="hours-hand">19,9 h</span>, dann <span data-fig="hours-ai">1,5 h</span></td></tr>
+              <tr><th scope="row">Fehler gefunden</th><td>Abweichungen der Fplo vom eigenen Fahrplan: falsche Zeilen und fehlende Züge</td><td class="vc-num">0, dann <span data-fig="errors">3</span></td></tr>
+              <tr><th scope="row">Fahrten ohne Fahrzeug</th><td>Fahrten am Wochenende südlich der Sperrung, für die kein Zug bereitsteht</td><td class="vc-num"><span data-fig="trips">16</span> nach dem Abgleich, dann 0</td></tr>
+              <tr><th scope="row">Vorlauf Fahrgastinfo</th><td>Tage zwischen der Fahrgastinfo und dem Beginn der Sperrung</td><td class="vc-num"><span data-fig="lead-hand">3 Tage</span>, dann <span data-fig="lead-ai">8 Tage</span></td></tr>
+            </tbody>
+          </table></div>
+          <p class="guide-note">Die Annahmen von Hand: 12 min je Zug lesen und übertragen, 5 min je Zug abgleichen, 45 min je Fehler. Dazu 3 h für Fahrzeuge und Dienste und für die Fahrgastinfo 2 h plus 2 min je Zug. Mit dem Lotsen: 1 min je Zug nachsehen, je 10 bis 15 min für Abgleich, Rückfrage, Fahrzeuge und Texte. Eine Planerin hat 5 h am Tag für diese Fplo.</p>
+        </section>
+        <section class="vc-guide__chapter" data-vc-chapter="real" data-vc-nav="Was echt ist">
+          <h3>Echter Anlass, erfundener Fall</h3>
+          <p class="vc-guide__lead">Die Kritik stammt aus einer Pressemitteilung der Verbände Die Güterbahnen und mofair vom Dezember 2026. Der Fall ist erfunden.</p>
+          <div class="vc-table-wrap"><table class="vc-table vc-table--compact">
+            <caption>Woher alles kommt</caption>
+            <tbody>
+              <tr><th scope="row">Echt</th><td>Nach Aussage der InfraGO bis Ende Januar 2027 nur 62 % der Baufahrpläne, bis Ende Februar 81 %. Die Bahnhöfe der Strecke.</td></tr>
+              <tr><th scope="row">Erfunden</th><td>Die Weserbergbahn, ihre Linie R2, die Sperrung, die Fplo mit ihren drei Fehlern, die Frist von drei Wochen, die Fahrzeuge und die Zeitannahmen</td></tr>
+              <tr><th scope="row">Simuliert</th><td>Der Lotse und seine KI</td></tr>
+              <tr><th scope="row">Nichts wird gesendet</th><td>Die Seite ruft keine KI auf und verbindet sich mit keinem Server</td></tr>
+            </tbody>
+          </table></div>
+        </section>
+        <section class="vc-guide__chapter" data-vc-chapter="present" data-vc-nav="So präsentieren Sie">
+          <h3>In sechs Minuten zeigen</h3>
+          <p class="vc-guide__lead">Eine Minute je Schritt. Der Knopf in der Leiste, ein Schritt im Band oder die Pfeiltasten führen weiter.</p>
+          <ol class="vc-guide__path">
+            <li><strong>Eingang. Drücken Sie Fplo einlesen lassen.</strong> <span class="vc-guide__say">„Die Fplo kommt 12 Tage zu spät, 9 Tage vor der Sperrung. Von Hand braucht sie 19,9 Stunden.“</span> <span class="vc-guide__time">1 min</span></li>
+            <li><strong>Lesen. Drücken Sie Mit dem Fahrplan abgleichen.</strong> <span class="vc-guide__say">„Aus 12 Seiten werden 40 Zeilen, eine je Zug.“</span> <span class="vc-guide__time">1 min</span></li>
+            <li><strong>Prüfen. Drücken Sie Rückfrage senden.</strong> <span class="vc-guide__say">„Drei Zeilen stimmen nicht. Die Rückfrage an die InfraGO schreibt der Lotse.“</span> <span class="vc-guide__time">1 min</span></li>
+            <li><strong>Umplanen. Drücken Sie Überführung freigeben.</strong> <span class="vc-guide__say">„16 Fahrten hätten kein Fahrzeug. Ein Reservefahrzeug am Freitagabend löst das.“</span> <span class="vc-guide__time">1 min</span></li>
+            <li><strong>Informieren. Drücken Sie Freigeben und veröffentlichen.</strong> <span class="vc-guide__say">„Die Fahrgäste erfahren es 8 Tage vorher, nicht 3.“</span> <span class="vc-guide__time">1 min</span></li>
+            <li><strong>Bilanz. Zeigen Sie auf die Kennzahlen.</strong> <span class="vc-guide__say">„Der Lotse spart gut 18 Stunden. Die Fplo muss trotzdem pünktlich kommen.“</span> <span class="vc-guide__time">1 min</span></li>
+          </ol>
+        </section>
+      </div>
+      <footer class="vc-dialog__footer vc-guide__footer">
+        <span class="vc-guide__count"></span>
+        <button type="button" class="vc-button vc-button--ghost" data-vc-guide-back><span class="vc-icon vc-icon--chevron-left" aria-hidden="true"></span>Zurück</button>
+        <button type="button" class="vc-button" data-vc-guide-next data-vc-guide-done="Los geht’s">Weiter<span class="vc-icon vc-icon--chevron-right" aria-hidden="true"></span></button>
+      </footer>
+    </dialog>
+  </main>
+
+  <footer class="vc-screen__foot">
+    <p class="vc-byline">
+      <span class="vc-byline__label">Erstellt von</span>
+      <a class="vc-byline__person" href="https://www.linkedin.com/in/victorpflueger" rel="author">
+        <span class="vc-avatar vc-avatar--xs"><img src="vici/assets/brand/portrait-96.jpg" alt="" width="96" height="96"></span>
+        <span class="vc-byline__name">Victor Pflüger</span>
+        <img class="vc-platform-mark" src="vici/assets/marks/linkedin.png" alt="" width="840" height="779">
+        <span class="vc-visually-hidden"> auf LinkedIn</span>
+      </a>
+      <span class="vc-tooltip-anchor">
+        <a class="vc-byline__icon" href="https://victorpflueger.github.io/VIP/index.html" rel="author" aria-label="Website von Victor Pflüger"><span class="vc-icon vc-icon--globe" aria-hidden="true"></span></a>
+        <span class="vc-tooltip" aria-hidden="true">Website</span>
+      </span>
+    </p>
+    <span>Simulation mit erfundenen Daten. Die Seite ruft keine KI auf.</span>
+  </footer>
+
+  <!-- Ladebildschirm: js/app.js nimmt ihn weg, sobald der erste Schritt steht. -->
+  <div id="boot" class="boot" data-state="loading">
+    <div class="boot-card">
+      <p class="boot-brand"><span class="vc-icon vc-icon--memo vc-icon--xl" aria-hidden="true"></span>Fplo Lotse</p>
+      <p class="boot-status" role="status"><span class="vc-spinner" aria-hidden="true"></span><span id="boot-status">Die Fplo wird geladen …</span></p>
+      <noscript><p class="boot-detail">Fplo Lotse braucht seine Skripte. Erlauben Sie sie für diese Seite und laden Sie neu.</p></noscript>
+    </div>
+  </div>
+</body>
+</html>
