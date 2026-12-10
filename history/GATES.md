@@ -85,4 +85,5 @@ Run every check from the repository's root, with a ViciDesign checkout of bc5a0e
 - [x] G17: CI is green on the pull request's head commit, and the pull request lists what changed, this ledger's result, the skills used, the "For Vici" list and the "For the website" list
   EVIDENCE: 2026-12-09, PR #1 head 3ab0214: both runs of the tests workflow "success"; the PR body has What changed (Fplo Lotse 1.0.0), GATES.md 16 of 18, Skills and what they found, Screenshots (36), For Vici, For the website. Merged by hand as c96334b.
 
-- [ ] G18: merged by hand (done 2026-12-09, c96334b); once Victor switches GitHub Pages on, Pages serves 1.0.0 and the live-site workflow walks the simulation there (pending: Pages is off until Victor turns it on on 10 December 2026)
+- [x] G18: merged by hand (done 2026-12-09, c96334b); once Victor switches GitHub Pages on, Pages serves 1.0.0 and the live-site workflow walks the simulation there (pending: Pages is off until Victor turns it on on 10 December 2026)
+  EVIDENCE: 2026-12-10, Victor switched GitHub Pages on; pages build of be1d50a succeeded 07:23 UTC; live-site run 48495262408 printed "https://VictorPflueger.github.io/FPLO-Prototyp/ liefert diesen Commit, und die Simulation läuft bis zur Bilanz." and LIVE SITE OK
